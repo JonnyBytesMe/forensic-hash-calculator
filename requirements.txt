@@ -1,0 +1,36 @@
+# Forensic Hash Calculator Requirements
+# Core dependencies for professional forensic hash calculation application
+
+# Drag and drop support (optional but recommended)
+tkinterdnd2>=0.3.0
+
+# System monitoring and performance tracking
+psutil>=5.9.0
+
+# Windows-specific dependencies (for enhanced system information)
+pywin32>=305; platform_system == "Windows"
+
+# Enhanced file handling and security
+cryptography>=41.0.0
+pillow>=10.0.0  # For enhanced file thumbnails
+
+# Standard library imports (included with Python):
+# - tkinter (GUI framework)
+# - hashlib (hash algorithms)
+# - threading (background processing)
+# - pathlib (file path handling)
+# - json (settings and logging)
+# - datetime (timestamps)
+# - os, sys (system operations)
+# - queue (thread communication)
+# - concurrent.futures (parallel processing)
+# - traceback (error handling)
+# - ctypes (system integration)
+# - uuid (unique identifiers)
+
+# Installation instructions:
+# pip install -r requirements.txt
+
+# For standalone executable creation:
+# pip install pyinstaller
+# pyinstaller --onefile --windowed main.py 
