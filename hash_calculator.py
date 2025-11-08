@@ -245,22 +245,23 @@ class HashCalculator:
     def _normalize_hash(self, hash_value: str) -> str:
         """
         Normalize hash value to standard format.
-        
+
         Args:
             hash_value: Hash value to normalize
-            
+
         Returns:
             Normalized hash value in uppercase without spaces or special characters
         """
-        # Remove common separators and whitespace
-        hash_value = hash_value.replace(' ', '').replace('-', '').replace(':', '')
-        
-        # Remove common prefixes
+        # Remove common prefixes first (before removing separators)
         prefixes = ['md5:', 'sha1:', 'sha256:', '0x']
         for prefix in prefixes:
             if hash_value.lower().startswith(prefix):
                 hash_value = hash_value[len(prefix):]
-        
+                break
+
+        # Remove common separators and whitespace
+        hash_value = hash_value.replace(' ', '').replace('-', '').replace(':', '')
+
         return hash_value.upper()
     
     def auto_detect_hash_type(self, hash_value: str) -> Optional[str]:
